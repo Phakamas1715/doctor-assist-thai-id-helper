@@ -1,11 +1,21 @@
 # 🏥 Doctor Assist Thai ID Helper (Open Source)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-emerald.svg)](LICENSE)
+[![Release v1.0.4](https://img.shields.io/badge/Release-v1.0.4-047857.svg)](https://github.com/Phakamas1715/doctor-assist-thai-id-helper/releases/tag/v1.0.4)
 [![Manifest V3](https://img.shields.io/badge/Chrome%20%2F%20Edge-Manifest%20V3-blue.svg)](#1-ติดตั้งส่วนขยาย-chrome--edge-3-ขั้นตอน)
 [![macOS Smart Card](https://img.shields.io/badge/macOS-Smart%20Card%20Bridge%20(T%3D0)-black.svg)](#2-ใช้งานเครื่องอ่านบัตรประชาชน-usb-smart-card-reader)
 [![PDPA Safe](https://img.shields.io/badge/PDPA-100%25%20Local%20Processing-green.svg)](SECURITY.md)
 
 ชุดเครื่องมือ **Open Source (MIT)** สำหรับบุคลากรสาธารณสุข โรงพยาบาล และ รพ.สต. ทั่วประเทศ เพื่อช่วยลดภาระการกรอกข้อมูลประชาชนและนัดหมายตรวจสุขภาพบนระบบ **Doctor Assist (`https://doctor-assist.moph.go.th`)**
+
+### ⬇️ ดาวน์โหลดไปใช้งานทันที
+- **ดาวน์โหลดส่วนขยายพร้อมติดตั้ง (`.zip` v1.0.4):** https://github.com/Phakamas1715/doctor-assist-thai-id-helper/releases/download/v1.0.4/doctor-assist-thai-id-helper-v1.0.4.zip
+- **หน้ารวมเวอร์ชัน (GitHub Releases):** https://github.com/Phakamas1715/doctor-assist-thai-id-helper/releases/tag/v1.0.4
+- **โคลนโค้ดไปพัฒนาต่อ (Git Clone):**
+  ```bash
+  git clone https://github.com/Phakamas1715/doctor-assist-thai-id-helper.git
+  cd doctor-assist-thai-id-helper
+  ```
 
 > ริเริ่มพัฒนาเพื่อใช้งานจริงที่โรงพยาบาลน้ำพอง จ.ขอนแก่น และเปิดเผยซอร์สโค้ดเป็นสาธารณประโยชน์ให้ทุกหน่วยบริการนำไปใช้ ปรับแต่ง และต่อยอดได้ฟรี (ไม่ใช่ซอฟต์แวร์ทางการของกระทรวงสาธารณสุข เจ้าหน้าที่ต้องใช้สิทธิ์บัญชีตนเองและตรวจสอบความถูกต้องก่อนบันทึกทุกครั้ง)
 
@@ -34,24 +44,36 @@
 ## 🚀 วิธีติดตั้งและใช้งาน
 
 ### 1. ติดตั้งส่วนขยาย Chrome / Edge (3 ขั้นตอน)
-1. ดาวน์โหลดโค้ดจาก GitHub (กด **Code → Download ZIP** หรือ `git clone`) หรือดาวน์โหลดไฟล์ `.zip` จากหน้า **Releases** แล้วแตกไฟล์
+1. ดาวน์โหลดไฟล์พร้อมติดตั้ง [doctor-assist-thai-id-helper-v1.0.4.zip](https://github.com/Phakamas1715/doctor-assist-thai-id-helper/releases/download/v1.0.4/doctor-assist-thai-id-helper-v1.0.4.zip) (หรือ `git clone https://github.com/Phakamas1715/doctor-assist-thai-id-helper.git`) แล้วแตกไฟล์
 2. เปิดหน้า `chrome://extensions` (หรือ `edge://extensions`) แล้วเปิดสวิตช์ **โหมดนักพัฒนาซอฟต์แวร์ (Developer mode)** มุมขวาบน
-3. กด **โหลดส่วนขยายที่ไม่ได้แพ็กเกจ (Load unpacked)** แล้วเลือกโฟลเดอร์ `extension/` (โฟลเดอร์ที่มีไฟล์ `manifest.json`)
+3. กด **โหลดส่วนขยายที่ไม่ได้แพ็กเกจ (Load unpacked)** แล้วเลือกโฟลเดอร์ที่แตกออกมา (`doctor-assist-thai-id-helper` หรือ `extension/` ที่มีไฟล์ `manifest.json`)
 4. เปิดเว็บ https://doctor-assist.moph.go.th/patient-registration แผงผู้ช่วยจะแสดงขึ้นอัตโนมัติ (ตั้งค่าจังหวัด/อำเภอ/ชื่อสถานพยาบาลเริ่มต้นของหน่วยงานท่านได้ในแท็บ **⚙️ ตั้งค่า**)
 
 ### 2. ใช้งานเครื่องอ่านบัตรประชาชน USB (Smart Card Reader)
 
 #### สำหรับ macOS (Apple Silicon / Intel)
-1. เสียบเครื่องอ่านบัตรประชาชน USB (รองรับ CCID / `Alcor Micro AU9540` / `Generic EMV Smartcard Reader` / ACS ฯลฯ)
-2. ดับเบิลคลิกไฟล์ `smartcard-mac/start-mac-smartcard.command` หรือรันใน Terminal:
+1. โคลนรีโปหรือดาวน์โหลดซอร์สโค้ด:
+   ```bash
+   git clone https://github.com/Phakamas1715/doctor-assist-thai-id-helper.git
+   cd doctor-assist-thai-id-helper
+   ```
+2. เสียบเครื่องอ่านบัตรประชาชน USB (ทดสอบจริงแล้วกับ **Alcor Micro AU9540** `0x058f:0x9540` / `Generic EMV Smartcard Reader` และรองรับเครื่องอ่านมาตรฐาน CCID / ACS ฯลฯ)
+3. ดับเบิลคลิกไฟล์ `smartcard-mac/start-mac-smartcard.command` หรือรันใน Terminal:
    ```bash
    ./smartcard-mac/build.sh --self-test
    ./smartcard-mac/thai-id-smartcard-bridge
    ```
-3. ตรวจสอบว่าเครื่องอ่านพร้อมใช้งานที่ `http://127.0.0.1:8189/api/health` แล้วกดปุ่ม **💳 อ่านบัตรประชาชน** ใน Chrome/Edge ได้เลย
+4. ตรวจสอบสถานะเครื่องอ่านและชิปบัตร (ไม่คืนข้อมูลส่วนบุคคล):
+   ```bash
+   curl http://127.0.0.1:8189/api/health
+   ```
+   เมื่อขึ้น `"cardConnected": true, "protocol": "T0"` ให้กลับไปกดปุ่ม **💳 อ่านบัตรประชาชน** ใน Chrome/Edge ได้ทันที (หากขึ้น `0x80100066` ให้ลองพลิกด้านชิปทองของบัตรประชาชนแล้วเสียบใหม่)
 
 #### สำหรับ Windows
 - เปิดโปรแกรม **NHSO Smart Card Agent** (พอร์ต `8189`) ตามปกติ แล้วกดปุ่ม **💳 อ่านบัตรประชาชน** ในส่วนขยายได้ทันที
+
+#### กรณีไม่มีเครื่องอ่านบัตร USB
+- กดปุ่ม **💳 อ่านบัตรประชาชน** ในส่วนขยาย แล้ววางข้อความที่คัดลอกจากรูปบัตรประชาชน / OCR / LINE ในช่องด้านล่าง จากนั้นกด **✨ แยกข้อมูล & กรอกทันที** ได้เลยครับ
 
 ---
 
@@ -80,7 +102,7 @@
 
 ---
 
-## 🧪 การทดสอบและแพ็กไฟล์สำหรับนักพัฒนา
+## 🧪 การทดสอบ แพ็กไฟล์ และการนำไปปรับใช้ต่อ (Fork & Customize)
 
 ```bash
 # รันชุดทดสอบส่วนขยาย + สแกนตรวจ PDPA/ความลับ + แพ็กไฟล์ .zip
@@ -90,5 +112,9 @@ python3 scripts/test_and_package.py
 ./smartcard-mac/build.sh --self-test
 ```
 
+### ข้อควรระวังสำหรับผู้ที่ Fork ไปใช้ในโรงพยาบาลของตนเอง
+- **ห้าม** commit ไฟล์ Excel รายชื่อประชาชน/เจ้าหน้าที่จริง (`.xlsx`/`.csv`) หรือไฟล์ความลับ/Token (`.env`, GitHub PAT, API Key) ขึ้น GitHub สาธารณะ (ไฟล์ `.gitignore` และ `scripts/test_and_package.py` มีตัวป้องกันให้ในระดับหนึ่ง)
+- เปลี่ยนค่าเริ่มต้นของจังหวัด/อำเภอ/ชื่อโรงพยาบาลได้ในแท็บ **⚙️ ตั้งค่า** ของส่วนขยาย หรือปรับค่า `DEFAULT_SETTINGS` ใน `extension/content.js`
+
 ## 📜 สัญญาอนุญาต (License)
-เผยแพร่ภายใต้สัญญาอนุญาต [MIT License](LICENSE) — สามารถนำไปใช้ แจกจ่าย ปรับแต่ง และต่อยอดเพื่อประโยชน์ของงานสาธารณสุขได้ฟรี
+เผยแพร่ภายใต้สัญญาอนุญาต [MIT License](LICENSE) — สามารถนำไปใช้ แจกจ่าย ปรับแต่ง และต่อยอดเพื่อประโยชน์ของงานสาธารณสุขได้ฟรี ดูแนวทางร่วมพัฒนาได้ที่ [CONTRIBUTING.md](CONTRIBUTING.md) และนโยบายความปลอดภัยที่ [SECURITY.md](SECURITY.md)
