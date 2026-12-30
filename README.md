@@ -1,7 +1,7 @@
 # 🏥 Doctor Assist Thai ID Helper (Open Source)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-emerald.svg)](LICENSE)
-[![Release v1.0.5](https://img.shields.io/badge/Release-v1.0.5-047857.svg)](https://github.com/Phakamas1715/doctor-assist-thai-id-helper/releases/tag/v1.0.5)
+[![Release v1.0.6](https://img.shields.io/badge/Release-v1.0.6-047857.svg)](https://github.com/Phakamas1715/doctor-assist-thai-id-helper/releases/tag/v1.0.6)
 [![Manifest V3](https://img.shields.io/badge/Chrome%20%2F%20Edge-Manifest%20V3-blue.svg)](#1-ติดตั้งส่วนขยาย-chrome--edge-3-ขั้นตอน)
 [![macOS + Windows Smart Card](https://img.shields.io/badge/Smart%20Card%20Bridge-macOS%20%2B%20Windows-black.svg)](#2-ใช้งานเครื่องอ่านบัตรประชาชน-usb-smart-card-reader)
 [![PDPA Safe](https://img.shields.io/badge/PDPA-100%25%20Local%20Processing-green.svg)](SECURITY.md)
@@ -9,8 +9,8 @@
 ชุดเครื่องมือ **Open Source (MIT)** สำหรับบุคลากรสาธารณสุข โรงพยาบาล และ รพ.สต. ทั่วประเทศ เพื่อช่วยลดภาระการกรอกข้อมูลประชาชนและนัดหมายตรวจสุขภาพบนระบบ **Doctor Assist (`https://doctor-assist.moph.go.th`)**
 
 ### ⬇️ ดาวน์โหลดไปใช้งานทันที
-- **ดาวน์โหลดส่วนขยายพร้อมติดตั้ง (`.zip` v1.0.5):** https://github.com/Phakamas1715/doctor-assist-thai-id-helper/releases/download/v1.0.5/doctor-assist-thai-id-helper-v1.0.5.zip
-- **หน้ารวมเวอร์ชัน (GitHub Releases):** https://github.com/Phakamas1715/doctor-assist-thai-id-helper/releases/tag/v1.0.5
+- **ดาวน์โหลดส่วนขยายพร้อมติดตั้ง (`.zip` v1.0.6):** https://github.com/Phakamas1715/doctor-assist-thai-id-helper/releases/download/v1.0.6/doctor-assist-thai-id-helper-v1.0.6.zip
+- **หน้ารวมเวอร์ชัน (GitHub Releases):** https://github.com/Phakamas1715/doctor-assist-thai-id-helper/releases/tag/v1.0.6
 - **โคลนโค้ดไปพัฒนาต่อ (Git Clone):**
   ```bash
   git clone https://github.com/Phakamas1715/doctor-assist-thai-id-helper.git
@@ -45,7 +45,7 @@
 ## 🚀 วิธีติดตั้งและใช้งาน
 
 ### 1. ติดตั้งส่วนขยาย Chrome / Edge (3 ขั้นตอน)
-1. ดาวน์โหลดไฟล์พร้อมติดตั้ง [doctor-assist-thai-id-helper-v1.0.5.zip](https://github.com/Phakamas1715/doctor-assist-thai-id-helper/releases/download/v1.0.5/doctor-assist-thai-id-helper-v1.0.5.zip) (หรือ `git clone https://github.com/Phakamas1715/doctor-assist-thai-id-helper.git`) แล้วแตกไฟล์
+1. ดาวน์โหลดไฟล์พร้อมติดตั้ง [doctor-assist-thai-id-helper-v1.0.6.zip](https://github.com/Phakamas1715/doctor-assist-thai-id-helper/releases/download/v1.0.6/doctor-assist-thai-id-helper-v1.0.6.zip) (หรือ `git clone https://github.com/Phakamas1715/doctor-assist-thai-id-helper.git`) แล้วแตกไฟล์
 2. เปิดหน้า `chrome://extensions` (หรือ `edge://extensions`) แล้วเปิดสวิตช์ **โหมดนักพัฒนาซอฟต์แวร์ (Developer mode)** มุมขวาบน
 3. กด **โหลดส่วนขยายที่ไม่ได้แพ็กเกจ (Load unpacked)** แล้วเลือกโฟลเดอร์ที่แตกออกมา (`doctor-assist-thai-id-helper` หรือ `extension/` ที่มีไฟล์ `manifest.json`)
 4. เปิดเว็บ https://doctor-assist.moph.go.th/patient-registration แผงผู้ช่วยจะแสดงขึ้นอัตโนมัติ (ตั้งค่าจังหวัด/อำเภอ/ชื่อสถานพยาบาลเริ่มต้นของหน่วยงานท่านได้ในแท็บ **⚙️ ตั้งค่า**)

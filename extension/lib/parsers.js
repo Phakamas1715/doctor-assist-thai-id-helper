@@ -895,6 +895,12 @@
       .filter(Boolean)
       .slice(-1)[0] || "api";
     const suffix = sanitizedDetail ? ` (${sanitizedDetail})` : "";
+    if (/account\s*blocked|blocked|suspend|locked/i.test(String(sanitizedDetail || ""))) {
+      return `⛔ บัญชีถูกระงับการเข้าถึงชั่วคราวจากระบบ Doctor Assist (HTTP ${status} ที่ ${shortEp})${suffix} — กรุณาหยุดกดดึงข้อมูล รอระบบปลดล็อกอัตโนมัติ หรือติดต่อผู้ดูแลระบบ Doctor Assist / สสจ. เพื่อปลดล็อกบัญชี Provider ID ครับ`;
+    }
+    if (Number(status) === 429) {
+      return `⏳ ระบบ Doctor Assist จำกัดจำนวนคำขอชั่วคราว (HTTP 429 ที่ ${shortEp})${suffix} — ส่วนขยายหยุดคำขอทันทีเพื่อความปลอดภัย กรุณารอสักครู่แล้วค่อยลองใหม่โดยเลือกดึงทีละช่วงวันที่ครับ`;
+    }
     if (Number(status) === 403) {
       return `บัญชีนี้ไม่มีสิทธิ์เข้าถึงข้อมูลส่วนนี้ (HTTP 403 ที่ ${shortEp})${suffix} — เซสชันไม่ได้หมดอายุ แต่บทบาท/สิทธิ์ของบัญชี Provider ID นี้อาจไม่ได้รับอนุญาตให้ดึงรายชื่อผู้ลงทะเบียน`;
     }

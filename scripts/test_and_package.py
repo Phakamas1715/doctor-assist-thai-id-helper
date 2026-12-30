@@ -211,6 +211,7 @@ function assertEq(a, b, msg) {{
   ]);
   assertEq(mGroups.length === 2 && mGroups[0].ym === "2027-01" && mGroups[0].expectedCount === 22, true, "Groups active calendar dates by month");
   assertEq(P.parseRetryAfterSeconds("20", 15), 20, "Parses Retry-After header");
+  assertEq(P.formatApiAuthError(403, "/doctor_assist_api/v1/doctor/checkup-calendar", "Account Blocked").includes("ระงับการเข้าถึงชั่วคราว"), true, "Flags Account Blocked 403");
 
   print("ALL OPEN-SOURCE UNIT TESTS PASSED!");
 }})().catch((err) => {{
