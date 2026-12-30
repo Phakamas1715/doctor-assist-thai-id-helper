@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <title>Doctor Assist Thai ID Helper</title>
+  <style>
+    * { box-sizing: border-box; font-family: "Sarabun", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    body { margin: 0; width: 320px; background: #f8fafc; color: #0f172a; }
+    .hdr {
+      background: linear-gradient(135deg, #064e3b 0%, #047857 100%);
+      color: #ffffff;
+      padding: 14px 16px;
+      border-bottom: 3px solid #f59e0b;
+    }
+    .hdr h1 { margin: 0; font-size: 16px; font-weight: 700; }
+    .hdr p { margin: 2px 0 0; font-size: 12px; color: #d1fae5; }
+    .wrap { padding: 12px 14px; display: flex; flex-direction: column; gap: 9px; }
+    .box {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+    .stat-row { display: flex; justify-content: space-between; margin-top: 4px; font-weight: 700; color: #065f46; }
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+    .btn-primary { background: #065f46; color: #ffffff; }
+    .btn-primary:hover { background: #064e3b; }
+    .btn-blue { background: #1d4ed8; color: #ffffff; }
+    .btn-outline { background: #ffffff; color: #065f46; border: 1.5px solid #065f46; }
+    .note { font-size: 11px; color: #64748b; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="hdr">
+    <h1>🏥 Doctor Assist Helper (Open Source)</h1>
+    <p>กรอกอัตโนมัติ Excel/บัตรประชาชน • ส่งออก .xlsx</p>
+  </div>
+  <div class="wrap">
+    <div class="box">
+      <div id="tabStatus" style="font-weight:700;color:#334155;">กำลังตรวจสอบแท็บปัจจุบัน...</div>
+      <div class="stat-row">
+        <span>คิวรายชื่อที่นำเข้า:</span>
+        <span id="queueSummary">0 / 0 คน</span>
+      </div>
+    </div>
+    <button id="btnOpenReg" class="btn btn-primary" type="button">📋 เปิดหน้าลงทะเบียนประชาชน</button>
+    <button id="btnOpenPanel" class="btn btn-blue" type="button">⚡ แสดงแถบผู้ช่วยบนหน้า Doctor Assist</button>
+    <button id="btnOpenExport" class="btn btn-outline" type="button">📊 เปิดแท็บดึงรายชื่อ &amp; ส่งออก Excel</button>
+    <button id="btnOpenChecklist" class="btn btn-outline" type="button">📅 เปิดตารางนัดหมาย Doctor Assist</button>
+    <div class="note">Open Source (MIT) • ประมวลผลในเครื่อง 100% • v1.0.4</div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

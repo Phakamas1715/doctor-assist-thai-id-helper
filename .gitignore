@@ -1,0 +1,27 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Build & Release outputs
+dist/
+*.zip
+smartcard-mac/thai-id-smartcard-bridge
+smartcard-mac/nph-smartcard-bridge
+
+# Secrets & Credentials (NEVER commit)
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*secret*
+*token*
+
+# Real citizen / hospital staff spreadsheets (NEVER commit PII!)
+*.csv
+*.xls
+*.xlsx
+!extension/templates/template_doctor_assist.xlsx

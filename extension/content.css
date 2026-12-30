@@ -1,0 +1,606 @@
+/* Dock push-aside layout so expanded panel never covers Doctor Assist buttons/inputs on desktop */
+@media (min-width: 1024px) {
+  html.nph-da-docked-right body {
+    padding-right: 368px !important;
+    box-sizing: border-box !important;
+    transition: padding-right 0.18s ease;
+  }
+  html.nph-da-docked-left body {
+    padding-left: 368px !important;
+    box-sizing: border-box !important;
+    transition: padding-left 0.18s ease;
+  }
+}
+
+/* Isolated styles for Namphong Hospital Doctor Assist Extension (#nph-da-root) */
+#nph-da-root,
+#nph-da-root * {
+  box-sizing: border-box;
+  font-family: "Sarabun", "Kanit", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+#nph-da-root {
+  position: fixed;
+  top: 66px;
+  right: 10px;
+  z-index: 2147483000;
+  color: #0f172a;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+#nph-da-root.nph-side-left {
+  left: 10px;
+  right: auto;
+}
+
+/* Keep collapsed FAB neatly in bottom corner so it never covers top-right page buttons */
+#nph-da-root.nph-collapsed {
+  top: auto;
+  bottom: 18px;
+  right: 18px;
+  left: auto;
+}
+
+#nph-da-root.nph-collapsed.nph-side-left {
+  left: 18px;
+  right: auto;
+}
+
+#nph-da-fab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #064e3b 0%, #047857 100%);
+  color: #ffffff;
+  border: 2px solid #a7f3d0;
+  border-radius: 999px;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(6, 78, 59, 0.32);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+#nph-da-fab:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(6, 78, 59, 0.42);
+}
+
+#nph-da-fab .nph-fab-badge {
+  background: #f59e0b;
+  color: #1c1917;
+  border-radius: 999px;
+  padding: 1px 8px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+#nph-da-panel {
+  width: 350px;
+  max-width: calc(100vw - 20px);
+  max-height: calc(100vh - 78px);
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 16px;
+  box-shadow: 0 16px 48px rgba(15, 23, 42, 0.22);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+#nph-da-root.nph-collapsed #nph-da-panel {
+  display: none;
+}
+
+#nph-da-root:not(.nph-collapsed) #nph-da-fab {
+  display: none;
+}
+
+.nph-header {
+  background: linear-gradient(135deg, #064e3b 0%, #065f46 60%, #047857 100%);
+  color: #ffffff;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 3px solid #f59e0b;
+  user-select: none;
+}
+
+.nph-header-title {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.nph-header-sub {
+  font-size: 11.5px;
+  color: #d1fae5;
+  margin-top: 1px;
+}
+
+.nph-header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.nph-icon-btn {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 8px;
+  padding: 4px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.nph-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.26);
+}
+
+.nph-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: #f1f5f9;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 4px;
+  gap: 4px;
+}
+
+.nph-tab {
+  border: none;
+  background: transparent;
+  color: #475569;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 7px 6px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.nph-tab.active {
+  background: #ffffff;
+  color: #065f46;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+}
+
+.nph-body {
+  padding: 12px 13px;
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nph-tab-pane {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nph-tab-pane.active {
+  display: flex;
+}
+
+.nph-status-bar {
+  border-radius: 10px;
+  padding: 9px 11px;
+  font-size: 12.5px;
+  font-weight: 600;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+}
+
+.nph-status-bar.warn {
+  background: #fffbeb;
+  border-color: #fde68a;
+  color: #92400e;
+}
+
+.nph-status-bar.error {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #991b1b;
+}
+
+.nph-status-bar.info {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: #1e40af;
+}
+
+.nph-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 10px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nph-card-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #064e3b;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.nph-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.nph-row > * {
+  flex: 1;
+  min-width: 0;
+}
+
+.nph-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: none;
+  border-radius: 10px;
+  padding: 9px 11px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: filter 0.15s ease, transform 0.1s ease;
+  text-decoration: none;
+}
+
+.nph-btn:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+}
+
+.nph-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.nph-btn-primary {
+  background: #065f46;
+  color: #ffffff;
+}
+
+.nph-btn-primary:hover:not(:disabled) {
+  background: #064e3b;
+}
+
+.nph-btn-blue {
+  background: #1d4ed8;
+  color: #ffffff;
+}
+
+.nph-btn-blue:hover:not(:disabled) {
+  background: #1e40af;
+}
+
+.nph-btn-amber {
+  background: #d97706;
+  color: #ffffff;
+}
+
+.nph-btn-outline {
+  background: #ffffff;
+  color: #065f46;
+  border: 1.5px solid #065f46;
+}
+
+.nph-btn-outline:hover:not(:disabled) {
+  background: #ecfdf5;
+}
+
+.nph-btn-ghost {
+  background: #e2e8f0;
+  color: #1e293b;
+}
+
+.nph-btn-ghost:hover:not(:disabled) {
+  background: #cbd5e1;
+}
+
+.nph-btn-sm {
+  padding: 6px 9px;
+  font-size: 12px;
+  border-radius: 8px;
+}
+
+.nph-dropzone {
+  border: 2px dashed #10b981;
+  background: #ecfdf5;
+  border-radius: 11px;
+  padding: 12px 10px;
+  text-align: center;
+  cursor: pointer;
+  color: #065f46;
+  transition: background 0.15s ease;
+}
+
+.nph-dropzone:hover,
+.nph-dropzone.dragover {
+  background: #d1fae5;
+}
+
+.nph-dropzone strong {
+  display: block;
+  font-size: 13.5px;
+}
+
+.nph-dropzone small {
+  color: #047857;
+  font-size: 11.5px;
+}
+
+.nph-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.nph-field label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #334155;
+}
+
+.nph-input,
+.nph-select {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 7px 9px;
+  font-size: 13px;
+  background: #ffffff;
+  color: #0f172a;
+}
+
+.nph-input:focus,
+.nph-select:focus {
+  outline: none;
+  border-color: #059669;
+  box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.16);
+}
+
+.nph-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 12.5px;
+  color: #1e293b;
+  cursor: pointer;
+}
+
+.nph-check input {
+  margin-top: 3px;
+  accent-color: #065f46;
+}
+
+.nph-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.nph-kpi {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  padding: 6px 4px;
+  text-align: center;
+}
+
+.nph-kpi-val {
+  font-size: 16px;
+  font-weight: 800;
+  color: #064e3b;
+  line-height: 1.2;
+}
+
+.nph-kpi-lbl {
+  font-size: 10.5px;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.nph-current-box {
+  background: #ffffff;
+  border: 1.5px solid #10b981;
+  border-radius: 11px;
+  padding: 9px 10px;
+}
+
+.nph-current-name {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #064e3b;
+}
+
+.nph-current-meta {
+  font-size: 12px;
+  color: #475569;
+  margin-top: 2px;
+}
+
+.nph-queue-list {
+  max-height: 195px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.nph-queue-item {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  padding: 7px 9px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  transition: border-color 0.12s ease, background 0.12s ease;
+}
+
+.nph-queue-item:hover {
+  border-color: #10b981;
+}
+
+.nph-queue-item.active {
+  background: #ecfdf5;
+  border: 1.5px solid #059669;
+}
+
+.nph-queue-item-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.nph-queue-item-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #0f172a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nph-queue-item-sub {
+  font-size: 11.5px;
+  color: #64748b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nph-pill {
+  flex-shrink: 0;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.nph-pill-pending {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.nph-pill-filled {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.nph-pill-registered {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.nph-pill-already {
+  background: #ede9fe;
+  color: #5b21b6;
+}
+
+.nph-pill-warning {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.nph-reg-table-wrap {
+  max-height: 210px;
+  overflow-y: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  background: #ffffff;
+}
+
+.nph-reg-row {
+  padding: 7px 9px;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 12px;
+}
+
+.nph-reg-row:last-child {
+  border-bottom: none;
+}
+
+.nph-reg-row strong {
+  color: #0f172a;
+}
+
+.nph-sc-drawer {
+  background: #fffbeb;
+  border-color: #fcd34d;
+}
+
+.nph-sc-badge {
+  border-radius: 8px;
+  padding: 6px 9px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: #eff6ff;
+  color: #1e40af;
+  border: 1px solid #bfdbfe;
+}
+
+.nph-sc-badge.ok {
+  background: #ecfdf5;
+  color: #065f46;
+  border-color: #a7f3d0;
+}
+
+.nph-sc-badge.warn {
+  background: #fef3c7;
+  color: #92400e;
+  border-color: #fde68a;
+}
+
+.nph-sc-divider {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #78350f;
+  margin-top: 2px;
+}
+
+.nph-textarea {
+  width: 100%;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 9px;
+  padding: 7px 9px;
+  font-size: 12.5px;
+  color: #0f172a;
+  background: #ffffff;
+  resize: vertical;
+  min-height: 62px;
+}
+
+.nph-textarea:focus {
+  outline: none;
+  border-color: #047857;
+}
+
+.nph-footer-note {
+  font-size: 11px;
+  color: #64748b;
+  text-align: center;
+  padding: 6px 10px 8px;
+  border-top: 1px solid #f1f5f9;
+  background: #f8fafc;
+}
