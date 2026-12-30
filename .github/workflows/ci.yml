@@ -1,0 +1,32 @@
+name: CI — Extension, macOS & Windows Smart Card Bridge
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  extension-and-macos:
+    name: Extension Tests + PDPA Audit + macOS Bridge
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run extension unit tests & PDPA/secret audit
+        run: python3 scripts/test_and_package.py
+      - name: Compile and self-test macOS Smart Card Bridge (Swift)
+        run: ./smartcard-mac/build.sh --self-test
+
+  windows-bridge:
+    name: Windows Smart Card Bridge (winscard.dll)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile and self-test Windows Smart Card Bridge (built-in csc.exe)
+        shell: cmd
+        run: smartcard-windows\build.bat --self-test
+      - name: Upload Windows executable artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: thai-id-smartcard-bridge-windows
+          path: smartcard-windows/thai-id-smartcard-bridge.exe

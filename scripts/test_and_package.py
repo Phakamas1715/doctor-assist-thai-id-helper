@@ -63,7 +63,17 @@ SECRET_PATTERNS = [
     ("Generic API Key", re.compile(r"\bAI" + r"za[A-Za-z0-9_-]{30,}\b")),
 ]
 ALLOWED_DUMMY_CIDS = {"1100700000001", "1100700000002", SYNTHETIC_CID_1, SYNTHETIC_CID_2}
-TEXT_EXTS = {".js", ".css", ".html", ".json", ".md", ".swift", ".sh", ".command", ".py", ".txt"}
+TEXT_EXTS = {".js", ".css", ".html", ".json", ".md", ".swift", ".sh", ".command", ".py", ".txt", ".cs", ".bat", ".yml", ".yaml"}
+
+for req_bridge in [
+    "smartcard-mac/ThaiIdSmartCardBridge.swift",
+    "smartcard-mac/build.sh",
+    "smartcard-mac/start-mac-smartcard.command",
+    "smartcard-windows/ThaiIdSmartCardBridge.cs",
+    "smartcard-windows/build.bat",
+    "smartcard-windows/start-windows-smartcard.bat",
+]:
+    assert (ROOT / req_bridge).exists(), f"Missing bridge file: {req_bridge}"
 
 for path in sorted(ROOT.rglob("*")):
     if not path.is_file():

@@ -5,6 +5,7 @@
 ## โครงสร้างโปรเจกต์
 - `extension/` — ส่วนขยาย Chrome / Edge (Manifest V3, Zero-dependency JavaScript)
 - `smartcard-mac/` — โปรแกรมเชื่อมเครื่องอ่านบัตรประชาชนสำหรับ macOS (Swift + PCSC/CryptoTokenKit, พอร์ต `8189`)
+- `smartcard-windows/` — โปรแกรมเชื่อมเครื่องอ่านบัตรประชาชนสำหรับ Windows (C# + `winscard.dll`, ใช้ `.NET` ในตัว Windows ไม่ต้องใช้สิทธิ์ Admin, พอร์ต `8189`)
 - `scripts/test_and_package.py` — ชุดทดสอบอัตโนมัติ + ตัวตรวจ PDPA/ความลับ + ตัวแพ็กไฟล์ `.zip`
 
 ## แนวทางการส่ง Pull Request

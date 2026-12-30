@@ -3,7 +3,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-emerald.svg)](LICENSE)
 [![Release v1.0.4](https://img.shields.io/badge/Release-v1.0.4-047857.svg)](https://github.com/Phakamas1715/doctor-assist-thai-id-helper/releases/tag/v1.0.4)
 [![Manifest V3](https://img.shields.io/badge/Chrome%20%2F%20Edge-Manifest%20V3-blue.svg)](#1-ติดตั้งส่วนขยาย-chrome--edge-3-ขั้นตอน)
-[![macOS Smart Card](https://img.shields.io/badge/macOS-Smart%20Card%20Bridge%20(T%3D0)-black.svg)](#2-ใช้งานเครื่องอ่านบัตรประชาชน-usb-smart-card-reader)
+[![macOS + Windows Smart Card](https://img.shields.io/badge/Smart%20Card%20Bridge-macOS%20%2B%20Windows-black.svg)](#2-ใช้งานเครื่องอ่านบัตรประชาชน-usb-smart-card-reader)
 [![PDPA Safe](https://img.shields.io/badge/PDPA-100%25%20Local%20Processing-green.svg)](SECURITY.md)
 
 ชุดเครื่องมือ **Open Source (MIT)** สำหรับบุคลากรสาธารณสุข โรงพยาบาล และ รพ.สต. ทั่วประเทศ เพื่อช่วยลดภาระการกรอกข้อมูลประชาชนและนัดหมายตรวจสุขภาพบนระบบ **Doctor Assist (`https://doctor-assist.moph.go.th`)**
@@ -32,10 +32,11 @@
 - **📊 ดึงรายชื่อผู้ลงทะเบียน & ส่งออก Excel (`.xlsx` / `.csv`)** — ใช้เซสชันล็อกอิน Provider ID ของเจ้าหน้าที่บนแท็บเดียวกัน ดึงรายชื่อทั้งหมด แยกชีตสรุปโควต้ารายวัน และเทียบตัดรายชื่อซ้ำกับคิว Excel ได้ทันที โดยคงเลขบัตรประชาชน 13 หลักไม่ให้เพี้ยนเป็น `1.4E+12`
 - **🧭 แผงไม่บังหน้าเว็บ** — เมื่อเปิดแผงจะดันหน้าเว็บหลบอัตโนมัติ สลับซ้าย/ขวาได้ (`⇄`) และพับเก็บที่มุมขวาล่างได้ในคลิกเดียว
 
-### 2. โปรแกรมเชื่อมเครื่องอ่านบัตรประชาชนสำหรับ macOS (`smartcard-mac/`)
-- เขียนด้วย **Swift + Apple `PCSC.framework` / `CryptoTokenKit`** แบบเนทีฟ ไม่ต้องติดตั้งไดรเวอร์เสริมและไม่ต้องรัน `sudo`
-- **แก้ปัญหาคลาสสิกบน macOS สำหรับชิปยอดนิยม `Alcor Micro AU9540` (`0x058f:0x9540` / `Generic EMV Smartcard Reader`)** ที่มักติด `0x80100066 (SCARD_W_UNRESPONSIVE_CARD)` ด้วยการเชื่อมต่อโปรโตคอล **`T=0` (`SCARD_PROTOCOL_T0`)** ก่อนตามมาตรฐานบัตรประชาชนไทย (`TH NID 18`)
-- เปิด API แบบเดียวกับ **NHSO Smart Card Agent** บนพอร์ต `8189` (`127.0.0.1:8189` และ `localhost:8189` เฉพาะภายในเครื่องเท่านั้น):
+### 2. โปรแกรมเชื่อมเครื่องอ่านบัตรประชาชน (รองรับทั้ง Windows และ macOS)
+- **Windows (`smartcard-windows/`):** เขียนด้วย **C# + `winscard.dll` เนทีฟของ Windows** — **ไม่ต้องติดตั้งโปรแกรมเสริม, ไม่ต้องลง Java/Python/Node และไม่ต้องใช้สิทธิ์ Admin (UAC)** ใช้ `.NET Framework 4.x` ที่มีมากับ Windows 10/11 ทุกเครื่อง ดับเบิลคลิก `start-windows-smartcard.bat` ครั้งเดียวพร้อมอ่านบัตรทันที (หรือใช้ร่วมกับ NHSO Smart Card Agent ที่มีอยู่เดิมได้เช่นกัน)
+- **macOS (`smartcard-mac/`):** เขียนด้วย **Swift + Apple `PCSC.framework` / `CryptoTokenKit`** แบบเนทีฟ ไม่ต้องติดตั้งไดรเวอร์เสริมและไม่ต้องรัน `sudo`
+- **แก้ปัญหาชิปยอดนิยม `Alcor Micro AU9540` (`0x058f:0x9540` / `Generic EMV Smartcard Reader`)** ที่มักติด `0x80100066 (SCARD_W_UNRESPONSIVE_CARD)` ด้วยการเชื่อมต่อโปรโตคอล **`T=0` (`SCARD_PROTOCOL_T0`)** ก่อนตามมาตรฐานบัตรประชาชนไทย (`TH NID 18`) ทั้งบน Windows และ macOS
+- เปิด API มาตรฐานเดียวกับ **NHSO Smart Card Agent** บนพอร์ต `8189` (`127.0.0.1:8189` และ `localhost:8189` เฉพาะภายในเครื่องเท่านั้น):
   - `GET /api/health` — ตรวจสถานะเครื่องอ่านและการเสียบบัตร (ไม่คืนข้อมูลส่วนบุคคล)
   - `GET /api/smartcard/read?readImageFlag=false` — อ่านข้อมูลหน้าบัตรประชาชน (เลขบัตร, คำนำหน้า, ชื่อ, นามสกุล, วันเกิด พ.ศ., เพศ) เป็น JSON UTF-8
 
@@ -69,8 +70,14 @@
    ```
    เมื่อขึ้น `"cardConnected": true, "protocol": "T0"` ให้กลับไปกดปุ่ม **💳 อ่านบัตรประชาชน** ใน Chrome/Edge ได้ทันที (หากขึ้น `0x80100066` ให้ลองพลิกด้านชิปทองของบัตรประชาชนแล้วเสียบใหม่)
 
-#### สำหรับ Windows
-- เปิดโปรแกรม **NHSO Smart Card Agent** (พอร์ต `8189`) ตามปกติ แล้วกดปุ่ม **💳 อ่านบัตรประชาชน** ในส่วนขยายได้ทันที
+#### สำหรับ Windows (Windows 10 / 11 — เลือกได้ 2 วิธี)
+- **วิธีที่ 1 (แนะนำ — Open Source Bridge ไม่ต้องลงโปรแกรมเพิ่ม/ไม่ต้องใช้สิทธิ์ Admin):**
+  1. ดาวน์โหลดโค้ดจาก GitHub (Code → Download ZIP) หรือ `git clone` แล้วแตกไฟล์
+  2. เสียบเครื่องอ่านบัตรประชาชน USB (รองรับ Alcor AU9540, Generic EMV, ACS ACR38/ACR39, Identiv ฯลฯ)
+  3. ดับเบิลคลิกไฟล์ **`smartcard-windows\start-windows-smartcard.bat`** (โปรแกรมจะคอมไพล์ตัวเองใน 1 วินาทีด้วย `.NET` ที่มีอยู่ใน Windows แล้วเปิดพอร์ต `127.0.0.1:8189` ทันที)
+  4. ตรวจสถานะที่ `http://127.0.0.1:8189/api/health` แล้วกดปุ่ม **💳 อ่านบัตรประชาชน** ใน Chrome/Edge ได้เลย
+- **วิธีที่ 2 (ใช้ NHSO Smart Card Agent เดิม):**
+  - หากเครื่องโรงพยาบาลมีโปรแกรม **NHSO Smart Card Agent** (พอร์ต `8189`) เปิดใช้งานอยู่แล้ว สามารถกดปุ่ม **💳 อ่านบัตรประชาชน** ในส่วนขยายได้ทันทีโดยไม่ต้องรันตัวอื่นซ้ำครับ
 
 #### กรณีไม่มีเครื่องอ่านบัตร USB
 - กดปุ่ม **💳 อ่านบัตรประชาชน** ในส่วนขยาย แล้ววางข้อความที่คัดลอกจากรูปบัตรประชาชน / OCR / LINE ในช่องด้านล่าง จากนั้นกด **✨ แยกข้อมูล & กรอกทันที** ได้เลยครับ
@@ -110,6 +117,9 @@ python3 scripts/test_and_package.py
 
 # คอมไพล์และทดสอบโปรแกรมเครื่องอ่านบัตร macOS
 ./smartcard-mac/build.sh --self-test
+
+# คอมไพล์และทดสอบโปรแกรมเครื่องอ่านบัตร Windows (บน Windows Command Prompt)
+smartcard-windows\build.bat --self-test
 ```
 
 ### ข้อควรระวังสำหรับผู้ที่ Fork ไปใช้ในโรงพยาบาลของตนเอง

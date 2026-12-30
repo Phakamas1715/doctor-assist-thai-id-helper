@@ -8,6 +8,7 @@ Thumbs.db
 # Build & Release outputs
 dist/
 *.zip
+*.exe
 smartcard-mac/thai-id-smartcard-bridge
 smartcard-mac/nph-smartcard-bridge
 
