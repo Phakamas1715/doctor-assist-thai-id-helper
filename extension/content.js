@@ -13,7 +13,7 @@
 (function () {
   "use strict";
 
-  const EXT_VERSION = "1.0.4";
+  const EXT_VERSION = "1.0.5";
   if (typeof window.__NPH_DA_CLEANUP__ === "function") {
     try {
       window.__NPH_DA_CLEANUP__();
@@ -65,6 +65,8 @@
     registryMode: "all",
     registryStartDate: "2027-01-04",
     registryEndDate: "2027-03-31",
+    partialFetchedDates: [],
+    partialFetchedAt: 0,
     busy: false,
     statusText: "พร้อมใช้งาน • นำเข้าไฟล์ Excel/CSV หรือดึงรายชื่อผู้ลงทะเบียนจากระบบได้เลย",
     statusTone: "ok",
@@ -946,6 +948,9 @@
         `เซิร์ฟเวอร์ Doctor Assist ตอบกลับสถานะ HTTP ${outcome.resp.status}${detail ? ` (${detail})` : ""}`
       );
       err.status = outcome.resp.status;
+      if (outcome.resp.status === 429) {
+        err.retryAfterSec = P.parseRetryAfterSeconds(outcome.resp.headers?.get("Retry-After"), 15);
+      }
       throw err;
     }
 
@@ -956,17 +961,91 @@
     throw err;
   }
 
+  async function apiFetchWithRateLimitRetry(path, options, getProgressText) {
+    const backoffSecs = [15, 30];
+    for (let attempt = 0; attempt <= backoffSecs.length; attempt++) {
+      try {
+        return await apiFetchJson(path, options);
+      } catch (err) {
+        if (err && err.status === 429 && attempt < backoffSecs.length) {
+          const waitSec = err.retryAfterSec || backoffSecs[attempt];
+          for (let s = waitSec; s > 0; s--) {
+            const extra = typeof getProgressText === "function" ? getProgressText() : "";
+            setStatus(
+              `⏳ เซิร์ฟเวอร์จำกัดความถี่ชั่วคราว (HTTP 429) กำลังรอ ${s} วินาทีก่อนดึงต่ออัตโนมัติ${extra ? ` • ${extra}` : ""}...`,
+              "warn"
+            );
+            await sleep(1000);
+          }
+          continue;
+        }
+        throw err;
+      }
+    }
+  }
+
   async function fetchRegisteredPatients() {
     if (state.busy) return;
     state.busy = true;
     updateActionButtons();
+
+    const byUid = new Map();
+    const gotCountByDate = new Map();
+    const completedDates = new Set();
+
+    const ingestItems = (items, fallbackDate) => {
+      let added = 0;
+      for (const it of items || []) {
+        const dt = String(it.appointment_date || fallbackDate || "").slice(0, 10);
+        const uid = String(it.uid || `${it.cid || ""}_${it.appointment_no || ""}_${dt}`);
+        if (!byUid.has(uid)) {
+          byUid.set(uid, {
+            ...it,
+            _fetched_date: dt,
+          });
+          if (dt) gotCountByDate.set(dt, (gotCountByDate.get(dt) || 0) + 1);
+          added++;
+        }
+      }
+      return added;
+    };
+
+    const syncRegistryLive = () => {
+      const list = Array.from(byUid.values()).sort((a, b) => {
+        const da = String(a.appointment_date || a._fetched_date || "");
+        const db = String(b.appointment_date || b._fetched_date || "");
+        if (da !== db) return da.localeCompare(db);
+        return String(a.appointment_no || "").localeCompare(String(b.appointment_no || ""));
+      });
+      state.registry = list;
+      renderRegistrySection();
+      return list;
+    };
+
+    const canResumePartial =
+      state.registryMode === "all" &&
+      state.partialFetchedAt > 0 &&
+      Date.now() - state.partialFetchedAt < 5 * 60 * 1000 &&
+      state.registry.length > 0 &&
+      Array.isArray(state.partialFetchedDates) &&
+      state.partialFetchedDates.length > 0;
+    if (canResumePartial) {
+      ingestItems(state.registry, "");
+      for (const d of state.partialFetchedDates) completedDates.add(d);
+    }
+
+    let totalActiveDays = 0;
     try {
       setStatus("กำลังดึงปฏิทินและยอดลงทะเบียนตรวจสุขภาพจาก Doctor Assist...", "info");
 
       // 1. Fetch calendar summary (GET /doctor_assist_api/v1/doctor/checkup-calendar)
       const calDays = [];
       try {
-        const calJson = await apiFetchJson("/doctor_assist_api/v1/doctor/checkup-calendar", { method: "GET" });
+        const calJson = await apiFetchWithRateLimitRetry(
+          "/doctor_assist_api/v1/doctor/checkup-calendar",
+          { method: "GET" },
+          () => "กำลังโหลดปฏิทิน"
+        );
         const months = calJson?.result?.months || [];
         for (const mon of months) {
           for (const d of mon.days || []) {
@@ -982,80 +1061,135 @@
         }
       } catch (e) {
         if (e && e.status === 401) throw e;
-        // Continue with direct date-range query if calendar endpoint unavailable or role-restricted (403/404)
+        if (e && e.status === 429) throw e;
         console.warn("[NPH] checkup-calendar HTTP", (e && e.status) || "error");
       }
       state.calendarDays = calDays;
 
-      const byUid = new Map();
-      const ingestItems = (items, fallbackDate) => {
-        for (const it of items || []) {
-          const uid = String(it.uid || `${it.cid || ""}_${it.appointment_no || ""}_${fallbackDate || ""}`);
-          if (!byUid.has(uid)) {
-            byUid.set(uid, {
-              ...it,
-              _fetched_date: it.appointment_date || fallbackDate || "",
-            });
-          }
-        }
-      };
-
       if (state.registryMode === "range") {
+        state.partialFetchedDates = [];
+        state.partialFetchedAt = 0;
         const qs = new URLSearchParams({
           search: "",
           start_date: state.registryStartDate || "2027-01-04",
           end_date: state.registryEndDate || "2027-03-31",
         });
         setStatus(`กำลังดึงรายชื่อช่วงวันที่ ${state.registryStartDate} ถึง ${state.registryEndDate}...`, "info");
-        const res = await apiFetchJson(`/doctor_assist_api/v1/doctor/checkup-appointments?${qs.toString()}`, {
-          method: "POST",
-          body: "{}",
-        });
+        const res = await apiFetchWithRateLimitRetry(
+          `/doctor_assist_api/v1/doctor/checkup-appointments?${qs.toString()}`,
+          { method: "POST", body: "{}" }
+        );
         ingestItems(P.extractRegistryItemsFromPayload(res), res?.result?.date || "");
       } else {
-        // ALL mode: fetch dates with count > 0 from calendar for 100% completeness without missing paginated items
         const activeDates = calDays.filter((d) => d.count > 0 && d.date);
+        totalActiveDays = activeDates.length;
+
         if (activeDates.length > 0) {
-          for (let i = 0; i < activeDates.length; i++) {
-            const day = activeDates[i];
-            setStatus(`กำลังดึงรายชื่อทั้งหมด (${i + 1}/${activeDates.length} วัน • ${P.formatThaiDateShort(day.date)})...`, "info");
+          // 2A. Try efficient monthly range queries FIRST (3 calls instead of 59 calls — avoids HTTP 429!)
+          const monthGroups = P.groupActiveDatesByMonth(activeDates);
+          let rangeSupported = true;
+          if (!canResumePartial) {
+            for (let mIdx = 0; mIdx < monthGroups.length && rangeSupported; mIdx++) {
+              const mg = monthGroups[mIdx];
+              setStatus(
+                `กำลังดึงรายชื่อรายเดือน (${mIdx + 1}/${monthGroups.length} • ${mg.ym})...`,
+                "info"
+              );
+              const qs = new URLSearchParams({
+                search: "",
+                start_date: mg.startDate,
+                end_date: mg.endDate,
+              });
+              const res = await apiFetchWithRateLimitRetry(
+                `/doctor_assist_api/v1/doctor/checkup-appointments?${qs.toString()}`,
+                { method: "POST", body: "{}" },
+                () => `ได้แล้ว ${byUid.size.toLocaleString()} คน`
+              );
+              const items = P.extractRegistryItemsFromPayload(res);
+              ingestItems(items, "");
+              syncRegistryLive();
+
+              let matchedDaysInMonth = 0;
+              for (const d of mg.days) {
+                if ((gotCountByDate.get(d.date) || 0) >= d.count) {
+                  completedDates.add(d.date);
+                  matchedDaysInMonth++;
+                }
+              }
+              if (matchedDaysInMonth === 0 && mg.days.length > 1) {
+                rangeSupported = false;
+              } else if (mIdx + 1 < monthGroups.length) {
+                await sleep(350);
+              }
+            }
+          }
+
+          // 2B. Gently fetch only remaining days not yet complete (with polite pacing + 429 backoff)
+          const remainingDates = activeDates.filter((d) => !completedDates.has(d.date));
+          for (let i = 0; i < remainingDates.length; i++) {
+            const day = remainingDates[i];
+            const doneDaysCount = activeDates.length - remainingDates.length + i;
+            setStatus(
+              `กำลังดึงรายชื่อทั้งหมด (${doneDaysCount + 1}/${activeDates.length} วัน • ${P.formatThaiDateShort(day.date)} • ได้แล้ว ${byUid.size.toLocaleString()} คน)...`,
+              "info"
+            );
             const qs = new URLSearchParams({ date: day.date, search: "" });
-            const res = await apiFetchJson(`/doctor_assist_api/v1/doctor/checkup-appointments?${qs.toString()}`, {
-              method: "POST",
-              body: "{}",
-            });
+            const res = await apiFetchWithRateLimitRetry(
+              `/doctor_assist_api/v1/doctor/checkup-appointments?${qs.toString()}`,
+              { method: "POST", body: "{}" },
+              () => `ได้แล้ว ${byUid.size.toLocaleString()} คน (${doneDaysCount}/${activeDates.length} วัน)`
+            );
             ingestItems(P.extractRegistryItemsFromPayload(res), day.date);
+            completedDates.add(day.date);
+
+            if ((i + 1) % 5 === 0 || i + 1 === remainingDates.length) {
+              syncRegistryLive();
+            }
+            if (i + 1 < remainingDates.length) {
+              await sleep((i + 1) % 25 === 0 ? 3000 : 600);
+            }
           }
         } else {
-          // Fallback: broad range query Jan–Mar 2570 + unbounded query
           const qs = new URLSearchParams({ search: "", start_date: "2027-01-01", end_date: "2027-03-31" });
-          const res = await apiFetchJson(`/doctor_assist_api/v1/doctor/checkup-appointments?${qs.toString()}`, {
-            method: "POST",
-            body: "{}",
-          });
+          const res = await apiFetchWithRateLimitRetry(
+            `/doctor_assist_api/v1/doctor/checkup-appointments?${qs.toString()}`,
+            { method: "POST", body: "{}" }
+          );
           ingestItems(P.extractRegistryItemsFromPayload(res), res?.result?.date || "");
           if (byUid.size === 0) {
-            const resAll = await apiFetchJson("/doctor_assist_api/v1/doctor/checkup-appointments?search=", {
-              method: "POST",
-              body: "{}",
-            });
+            await sleep(450);
+            const resAll = await apiFetchWithRateLimitRetry(
+              "/doctor_assist_api/v1/doctor/checkup-appointments?search=",
+              { method: "POST", body: "{}" }
+            );
             ingestItems(P.extractRegistryItemsFromPayload(resAll), resAll?.result?.date || "");
           }
         }
       }
 
-      const list = Array.from(byUid.values()).sort((a, b) => {
-        const da = String(a.appointment_date || a._fetched_date || "");
-        const db = String(b.appointment_date || b._fetched_date || "");
-        if (da !== db) return da.localeCompare(db);
-        return String(a.appointment_no || "").localeCompare(String(b.appointment_no || ""));
-      });
-
-      state.registry = list;
-      renderRegistrySection();
+      state.partialFetchedDates = [];
+      state.partialFetchedAt = 0;
+      const list = syncRegistryLive();
       setStatus(`✅ ดึงรายชื่อผู้ลงทะเบียนตรวจสุขภาพสำเร็จทั้งหมด ${list.length.toLocaleString()} คน`, "ok");
     } catch (err) {
-      setStatus(err && err.message ? err.message : "ดึงรายชื่อไม่สำเร็จ กรุณาตรวจสอบว่าล็อกอินบัญชีเจ้าหน้าที่แล้ว", "error");
+      if (byUid.size > 0) {
+        const partialList = syncRegistryLive();
+        if (err && err.status === 429) {
+          state.partialFetchedDates = Array.from(completedDates);
+          state.partialFetchedAt = Date.now();
+          setStatus(
+            `⚠️ ดึงมาได้แล้ว ${partialList.length.toLocaleString()} คน (${completedDates.size}/${totalActiveDays || completedDates.size} วัน) — เซิร์ฟเวอร์จำกัดความถี่ชั่วคราว (HTTP 429) ส่งออกไฟล์ได้เลย หรือรอ 1 นาทีแล้วกด "ดึงรายชื่อทั้งหมด" เพื่อดึงต่อจากจุดเดิม`,
+            "warn"
+          );
+        } else {
+          setStatus(
+            `⚠️ ดึงมาได้แล้ว ${partialList.length.toLocaleString()} คน แต่หยุดกลางคัน: ${(err && err.message) || "เกิดข้อผิดพลาด"}`,
+            "warn"
+          );
+        }
+      } else {
+        setStatus(err && err.message ? err.message : "ดึงรายชื่อไม่สำเร็จ กรุณาตรวจสอบว่าล็อกอินบัญชีเจ้าหน้าที่แล้ว", "error");
+      }
     } finally {
       state.busy = false;
       updateActionButtons();
@@ -1688,7 +1822,7 @@
         </div>
 
         <div class="nph-footer-note">
-          Doctor Assist Open Source (MIT • ริเริ่มโดย รพ.น้ำพอง) • v1.0.4 (ทำงานในเครื่อง 100%)
+          Doctor Assist Open Source (MIT • ริเริ่มโดย รพ.น้ำพอง) • v1.0.5 (ทำงานในเครื่อง 100%)
         </div>
       </div>
     `;

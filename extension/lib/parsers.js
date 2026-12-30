@@ -912,6 +912,41 @@
     return [];
   }
 
+  function groupActiveDatesByMonth(activeDates) {
+    const map = new Map();
+    const sorted = (activeDates || [])
+      .filter((d) => d && d.date && Number(d.count || 0) > 0)
+      .slice()
+      .sort((a, b) => String(a.date).localeCompare(String(b.date)));
+    for (const d of sorted) {
+      const ym = String(d.date).slice(0, 7);
+      if (!map.has(ym)) {
+        map.set(ym, { ym, startDate: d.date, endDate: d.date, expectedCount: 0, days: [] });
+      }
+      const g = map.get(ym);
+      g.endDate = d.date;
+      g.expectedCount += Number(d.count || 0);
+      g.days.push(d);
+    }
+    return Array.from(map.values());
+  }
+
+  function parseRetryAfterSeconds(headerVal, fallbackSec) {
+    const fb = Number(fallbackSec) || 15;
+    if (!headerVal) return fb;
+    const raw = String(headerVal).trim();
+    if (/^\d+$/.test(raw)) {
+      const n = Number(raw);
+      return Math.min(Math.max(n, 3), 65);
+    }
+    const ts = Date.parse(raw);
+    if (!Number.isNaN(ts)) {
+      const diff = Math.ceil((ts - Date.now()) / 1000);
+      if (diff > 0) return Math.min(Math.max(diff, 3), 65);
+    }
+    return fb;
+  }
+
   root.NphParsers = {
     ALLOWED_PREFIXES,
     THAI_MONTHS_FULL,
@@ -938,5 +973,7 @@
     sanitizeApiErrorText,
     formatApiAuthError,
     extractRegistryItemsFromPayload,
+    groupActiveDatesByMonth,
+    parseRetryAfterSeconds,
   };
 })(typeof globalThis !== "undefined" ? globalThis : window);

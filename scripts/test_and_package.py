@@ -204,6 +204,14 @@ function assertEq(a, b, msg) {{
   const red = P.sanitizeApiErrorText(JSON.stringify({{ message: "Error for " + CID1 + " tel 0812345678" }}));
   assertEq(red.includes(CID1) || red.includes("0812345678"), false, "Redacts CID and phone from error messages");
 
+  const mGroups = P.groupActiveDatesByMonth([
+    {{ date: "2027-02-03", count: 5 }},
+    {{ date: "2027-01-04", count: 10 }},
+    {{ date: "2027-01-31", count: 12 }},
+  ]);
+  assertEq(mGroups.length === 2 && mGroups[0].ym === "2027-01" && mGroups[0].expectedCount === 22, true, "Groups active calendar dates by month");
+  assertEq(P.parseRetryAfterSeconds("20", 15), 20, "Parses Retry-After header");
+
   print("ALL OPEN-SOURCE UNIT TESTS PASSED!");
 }})().catch((err) => {{
   print("TEST FAILED:", err && err.message ? err.message : err);
