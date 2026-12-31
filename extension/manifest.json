@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Doctor Assist Thai ID Helper (Open Source)",
   "short_name": "Dr.Assist Helper",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "description": "Open-Source Chrome/Edge extension สำหรับบุคลากรสาธารณสุขไทย: นำเข้า Excel/CSV กรอกและนัดหมาย Doctor Assist อัตโนมัติ, อ่านบัตรประชาชน USB (Windows NHSO Agent / macOS Bridge) หรือวางข้อความ OCR, ดึงรายชื่อทั้งหมดและส่งออก .xlsx (ทำงานในเครื่อง 100%)",
   "icons": {
     "16": "icons/icon16.png",

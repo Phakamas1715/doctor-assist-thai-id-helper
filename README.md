@@ -1,17 +1,23 @@
 # 🏥 Doctor Assist Thai ID Helper (Open Source)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-emerald.svg)](LICENSE)
-[![Release v1.0.6](https://img.shields.io/badge/Release-v1.0.6-047857.svg)](https://github.com/Phakamas1715/doctor-assist-thai-id-helper/releases/tag/v1.0.6)
+[![Release v1.0.7](https://img.shields.io/badge/Release-v1.0.7-047857.svg)](https://github.com/Phakamas1715/doctor-assist-thai-id-helper/releases/tag/v1.0.7)
 [![Manifest V3](https://img.shields.io/badge/Chrome%20%2F%20Edge-Manifest%20V3-blue.svg)](#1-ติดตั้งส่วนขยาย-chrome--edge-3-ขั้นตอน)
 [![macOS + Windows Smart Card](https://img.shields.io/badge/Smart%20Card%20Bridge-macOS%20%2B%20Windows-black.svg)](#2-ใช้งานเครื่องอ่านบัตรประชาชน-usb-smart-card-reader)
 [![PDPA Safe](https://img.shields.io/badge/PDPA-100%25%20Local%20Processing-green.svg)](SECURITY.md)
 
 ชุดเครื่องมือ **Open Source (MIT)** สำหรับบุคลากรสาธารณสุข โรงพยาบาล และ รพ.สต. ทั่วประเทศ เพื่อช่วยลดภาระการกรอกข้อมูลประชาชนและนัดหมายตรวจสุขภาพบนระบบ **Doctor Assist (`https://doctor-assist.moph.go.th`)**
 
-### ⬇️ ดาวน์โหลดไปใช้งานทันที
-- **ดาวน์โหลดส่วนขยายพร้อมติดตั้ง (`.zip` v1.0.6):** https://github.com/Phakamas1715/doctor-assist-thai-id-helper/releases/download/v1.0.6/doctor-assist-thai-id-helper-v1.0.6.zip
-- **หน้ารวมเวอร์ชัน (GitHub Releases):** https://github.com/Phakamas1715/doctor-assist-thai-id-helper/releases/tag/v1.0.6
-- **โคลนโค้ดไปพัฒนาต่อ (Git Clone):**
+### ⬇️ ดาวน์โหลดไปใช้งานทันที (`v1.0.7` — Flat Root แตกไฟล์แล้วใช้ได้ทันที ไม่ซ้อนโฟลเดอร์)
+
+| ชุดไฟล์ที่ต้องการ | ดาวน์โหลดตรง (`v1.0.7`) | วิธีใช้งานหลังแตกไฟล์ (Extract All) |
+| --- | --- | --- |
+| **🧩 ส่วนขยาย Chrome / Edge (หลัก)** | [doctor-assist-thai-id-helper-v1.0.7.zip](https://github.com/Phakamas1715/doctor-assist-thai-id-helper/releases/download/v1.0.7/doctor-assist-thai-id-helper-v1.0.7.zip) | แตกไฟล์แล้วกด **Load unpacked** เลือกโฟลเดอร์ที่แตกออกมาได้ทันที (`manifest.json` อยู่ชั้นแรกเลย) |
+| **💳 ตัวอ่านบัตรประชาชน (Windows 10/11)** | [smartcard-windows-bridge-v1.0.7.zip](https://github.com/Phakamas1715/doctor-assist-thai-id-helper/releases/download/v1.0.7/smartcard-windows-bridge-v1.0.7.zip) | แตกไฟล์แล้วดับเบิลคลิก `start-windows-smartcard.bat` (ไม่ต้องลงโปรแกรมเพิ่ม / ไม่ต้องใช้สิทธิ์ Admin) |
+| **💳 ตัวอ่านบัตรประชาชน (macOS)** | [smartcard-mac-bridge-v1.0.7.zip](https://github.com/Phakamas1715/doctor-assist-thai-id-helper/releases/download/v1.0.7/smartcard-mac-bridge-v1.0.7.zip) | แตกไฟล์แล้วดับเบิลคลิก `start-mac-smartcard.command` (รองรับ Apple Silicon & Intel) |
+
+- **หน้ารวมเวอร์ชัน (GitHub Releases):** https://github.com/Phakamas1715/doctor-assist-thai-id-helper/releases/tag/v1.0.7
+- **โคลนซอร์สโค้ดสำหรับนักพัฒนา (Git Clone):**
   ```bash
   git clone https://github.com/Phakamas1715/doctor-assist-thai-id-helper.git
   cd doctor-assist-thai-id-helper
@@ -45,24 +51,40 @@
 ## 🚀 วิธีติดตั้งและใช้งาน
 
 ### 1. ติดตั้งส่วนขยาย Chrome / Edge (3 ขั้นตอน)
-1. ดาวน์โหลดไฟล์พร้อมติดตั้ง [doctor-assist-thai-id-helper-v1.0.6.zip](https://github.com/Phakamas1715/doctor-assist-thai-id-helper/releases/download/v1.0.6/doctor-assist-thai-id-helper-v1.0.6.zip) (หรือ `git clone https://github.com/Phakamas1715/doctor-assist-thai-id-helper.git`) แล้วแตกไฟล์
+1. ดาวน์โหลดไฟล์พร้อมติดตั้ง **[doctor-assist-thai-id-helper-v1.0.7.zip](https://github.com/Phakamas1715/doctor-assist-thai-id-helper/releases/download/v1.0.7/doctor-assist-thai-id-helper-v1.0.7.zip)** แล้วแตกไฟล์ (Windows: คลิกขวา → **Extract All...** / macOS: ดับเบิลคลิก)
 2. เปิดหน้า `chrome://extensions` (หรือ `edge://extensions`) แล้วเปิดสวิตช์ **โหมดนักพัฒนาซอฟต์แวร์ (Developer mode)** มุมขวาบน
-3. กด **โหลดส่วนขยายที่ไม่ได้แพ็กเกจ (Load unpacked)** แล้วเลือกโฟลเดอร์ที่แตกออกมา (`doctor-assist-thai-id-helper` หรือ `extension/` ที่มีไฟล์ `manifest.json`)
+3. กด **โหลดส่วนขยายที่ไม่ได้แพ็กเกจ (Load unpacked)** แล้วเลือกโฟลเดอร์ `doctor-assist-thai-id-helper-v1.0.7` ที่แตกออกมาได้เลยทันที
 4. เปิดเว็บ https://doctor-assist.moph.go.th/patient-registration แผงผู้ช่วยจะแสดงขึ้นอัตโนมัติ (ตั้งค่าจังหวัด/อำเภอ/ชื่อสถานพยาบาลเริ่มต้นของหน่วยงานท่านได้ในแท็บ **⚙️ ตั้งค่า**)
+
+> [!IMPORTANT]
+> **วิธีป้องกันข้อความ `ไฟล์ Manifest หายไปหรืออ่านไม่ได้` (Manifest file is missing or unreadable)**
+> - **กรณีดาวน์โหลดจาก Release (`doctor-assist-thai-id-helper-v1.0.7.zip`) — แนะนำ:** ไฟล์ถูกจัดโครงสร้างแบบ **Flat Root** (`manifest.json` อยู่ชั้นนอกสุด) หลังแตกไฟล์แล้วเลือกโฟลเดอร์นั้นใน Chrome/Edge ได้ทันที ไม่เกิดโฟลเดอร์ซ้อน 2 ชั้น
+> - **กรณีดาวน์โหลดจากปุ่มสีเขียว `Code → Download ZIP` หรือ `git clone`:** ห้ามเลือกโฟลเดอร์นอกสุด (`doctor-assist-thai-id-helper-main/`) — ให้กดเข้าไปเลือกโฟลเดอร์ย่อย **`extension/`** ที่มีไฟล์ `manifest.json` อยู่ข้างใน
+>
+> ```text
+> 📦 1) แตกไฟล์จาก Release: doctor-assist-thai-id-helper-v1.0.7.zip (แนะนำ)
+> └── doctor-assist-thai-id-helper-v1.0.7/   ✅ เลือกโฟลเดอร์นี้ใน Load unpacked
+>     ├── manifest.json                      (อยู่ชั้นแรกทันที)
+>     ├── background.js / content.js / popup.html
+>     └── icons/ / lib/ / templates/
+>
+> 📦 2) แตกไฟล์จากปุ่ม Code → Download ZIP หรือ git clone
+> └── doctor-assist-thai-id-helper-main/     ❌ อย่าเลือกโฟลเดอร์นี้ (ไม่มี manifest.json)
+>     ├── extension/                         ✅ ต้องกดเข้ามาเลือกโฟลเดอร์ extension/ นี้
+>     │   └── manifest.json
+>     ├── smartcard-windows/                 (ตัวอ่านบัตรสำหรับ Windows)
+>     └── smartcard-mac/                     (ตัวอ่านบัตรสำหรับ macOS)
+> ```
 
 ### 2. ใช้งานเครื่องอ่านบัตรประชาชน USB (Smart Card Reader)
 
 #### สำหรับ macOS (Apple Silicon / Intel)
-1. โคลนรีโปหรือดาวน์โหลดซอร์สโค้ด:
-   ```bash
-   git clone https://github.com/Phakamas1715/doctor-assist-thai-id-helper.git
-   cd doctor-assist-thai-id-helper
-   ```
+1. ดาวน์โหลดชุดตัวอ่านบัตรพร้อมรัน **[smartcard-mac-bridge-v1.0.7.zip](https://github.com/Phakamas1715/doctor-assist-thai-id-helper/releases/download/v1.0.7/smartcard-mac-bridge-v1.0.7.zip)** แล้วแตกไฟล์ (หรือใช้โฟลเดอร์ `smartcard-mac/` จาก `git clone`)
 2. เสียบเครื่องอ่านบัตรประชาชน USB (ทดสอบจริงแล้วกับ **Alcor Micro AU9540** `0x058f:0x9540` / `Generic EMV Smartcard Reader` และรองรับเครื่องอ่านมาตรฐาน CCID / ACS ฯลฯ)
-3. ดับเบิลคลิกไฟล์ `smartcard-mac/start-mac-smartcard.command` หรือรันใน Terminal:
+3. ดับเบิลคลิกไฟล์ **`start-mac-smartcard.command`** (หรือรันใน Terminal):
    ```bash
-   ./smartcard-mac/build.sh --self-test
-   ./smartcard-mac/thai-id-smartcard-bridge
+   ./build.sh --self-test
+   ./thai-id-smartcard-bridge
    ```
 4. ตรวจสอบสถานะเครื่องอ่านและชิปบัตร (ไม่คืนข้อมูลส่วนบุคคล):
    ```bash
@@ -72,15 +94,33 @@
 
 #### สำหรับ Windows (Windows 10 / 11 — เลือกได้ 2 วิธี)
 - **วิธีที่ 1 (แนะนำ — Open Source Bridge ไม่ต้องลงโปรแกรมเพิ่ม/ไม่ต้องใช้สิทธิ์ Admin):**
-  1. ดาวน์โหลดโค้ดจาก GitHub (Code → Download ZIP) หรือ `git clone` แล้วแตกไฟล์
+  1. ดาวน์โหลดชุดตัวอ่านบัตรพร้อมรัน **[smartcard-windows-bridge-v1.0.7.zip](https://github.com/Phakamas1715/doctor-assist-thai-id-helper/releases/download/v1.0.7/smartcard-windows-bridge-v1.0.7.zip)** แล้วแตกไฟล์ (หรือใช้โฟลเดอร์ `smartcard-windows/` จาก `git clone`)
   2. เสียบเครื่องอ่านบัตรประชาชน USB (รองรับ Alcor AU9540, Generic EMV, ACS ACR38/ACR39, Identiv ฯลฯ)
-  3. ดับเบิลคลิกไฟล์ **`smartcard-windows\start-windows-smartcard.bat`** (โปรแกรมจะคอมไพล์ตัวเองใน 1 วินาทีด้วย `.NET` ที่มีอยู่ใน Windows แล้วเปิดพอร์ต `127.0.0.1:8189` ทันที)
+  3. ดับเบิลคลิกไฟล์ **`start-windows-smartcard.bat`** (โปรแกรมจะคอมไพล์ตัวเองใน 1 วินาทีด้วย `.NET` ที่มีอยู่ใน Windows แล้วเปิดพอร์ต `127.0.0.1:8189` ทันที)
   4. ตรวจสถานะที่ `http://127.0.0.1:8189/api/health` แล้วกดปุ่ม **💳 อ่านบัตรประชาชน** ใน Chrome/Edge ได้เลย
 - **วิธีที่ 2 (ใช้ NHSO Smart Card Agent เดิม):**
   - หากเครื่องโรงพยาบาลมีโปรแกรม **NHSO Smart Card Agent** (พอร์ต `8189`) เปิดใช้งานอยู่แล้ว สามารถกดปุ่ม **💳 อ่านบัตรประชาชน** ในส่วนขยายได้ทันทีโดยไม่ต้องรันตัวอื่นซ้ำครับ
 
 #### กรณีไม่มีเครื่องอ่านบัตร USB
 - กดปุ่ม **💳 อ่านบัตรประชาชน** ในส่วนขยาย แล้ววางข้อความที่คัดลอกจากรูปบัตรประชาชน / OCR / LINE ในช่องด้านล่าง จากนั้นกด **✨ แยกข้อมูล & กรอกทันที** ได้เลยครับ
+
+---
+
+## 🗂️ โครงสร้างโปรเจกต์ (Repository Structure)
+
+```text
+doctor-assist-thai-id-helper/
+├── extension/                     # ซอร์สโค้ดส่วนขยาย Chrome / Edge (Manifest V3 — มี manifest.json อยู่ข้างใน)
+│   ├── manifest.json
+│   ├── background.js / content.js / content.css / popup.html / popup.js
+│   ├── icons/                     # ไอคอนส่วนขยาย PNG 16/48/128
+│   ├── lib/                       # xlsx-engine.js (Zero-dependency OOXML) + parsers.js
+│   └── templates/                 # แม่แบบ Excel ตัวอย่าง (ข้อมูลสมมติ 100%)
+├── smartcard-windows/             # โปรแกรมเชื่อมเครื่องอ่านบัตรสำหรับ Windows (C# + winscard.dll, T=0)
+├── smartcard-mac/                 # โปรแกรมเชื่อมเครื่องอ่านบัตรสำหรับ macOS (Swift + PCSC, T=0)
+├── scripts/test_and_package.py    # ชุดทดสอบอัตโนมัติ + สแกน PDPA/ความลับ + สร้างไฟล์ Release ZIP แบบ Flat Root
+└── .github/workflows/ci.yml       # GitHub Actions CI ทดสอบอัตโนมัติทั้ง macOS และ Windows
+```
 
 ---
 

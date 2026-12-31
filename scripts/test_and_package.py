@@ -225,11 +225,30 @@ function assertEq(a, b, msg) {{
         print(proc.stdout, end="")
         assert "ALL OPEN-SOURCE UNIT TESTS PASSED!" in proc.stdout
 
-# 5. Package clean release ZIP
-zip_out = DIST / f"doctor-assist-thai-id-helper-v{manifest['version']}.zip"
+# 5. Package FLAT-ROOT release ZIPs so Extract All on Windows & macOS never creates double-nested folders!
+ver = manifest["version"]
+zip_out = DIST / f"doctor-assist-thai-id-helper-v{ver}.zip"
 with zipfile.ZipFile(zip_out, "w", compression=zipfile.ZIP_DEFLATED) as zf:
     for p in sorted(EXT.rglob("*")):
         if p.is_file() and not p.name.startswith("."):
-            arcname = f"doctor-assist-thai-id-helper/{p.relative_to(EXT)}"
+            # Flat root: manifest.json sits directly at top level of ZIP
+            arcname = p.relative_to(EXT).as_posix()
             zf.write(p, arcname)
-print(f"PACKAGED RELEASE ZIP: {zip_out} ({zip_out.stat().st_size:,} bytes)")
+
+with zipfile.ZipFile(zip_out, "r") as zf:
+    names = zf.namelist()
+    assert "manifest.json" in names, f"Release ZIP must have flat-root manifest.json, got: {names[:5]}"
+    assert not any(n.startswith("doctor-assist-thai-id-helper/") for n in names), "Release ZIP must not wrap in extra folder"
+print(f"PACKAGED FLAT-ROOT EXTENSION ZIP: {zip_out} ({zip_out.stat().st_size:,} bytes)")
+
+win_zip = DIST / f"smartcard-windows-bridge-v{ver}.zip"
+with zipfile.ZipFile(win_zip, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+    for fname in ["ThaiIdSmartCardBridge.cs", "build.bat", "start-windows-smartcard.bat"]:
+        zf.write(ROOT / "smartcard-windows" / fname, fname)
+print(f"PACKAGED WINDOWS BRIDGE ZIP: {win_zip} ({win_zip.stat().st_size:,} bytes)")
+
+mac_zip = DIST / f"smartcard-mac-bridge-v{ver}.zip"
+with zipfile.ZipFile(mac_zip, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+    for fname in ["ThaiIdSmartCardBridge.swift", "build.sh", "start-mac-smartcard.command"]:
+        zf.write(ROOT / "smartcard-mac" / fname, fname)
+print(f"PACKAGED MACOS BRIDGE ZIP: {mac_zip} ({mac_zip.stat().st_size:,} bytes)")

@@ -13,7 +13,7 @@
 (function () {
   "use strict";
 
-  const EXT_VERSION = "1.0.6";
+  const EXT_VERSION = "1.0.7";
   if (typeof window.__NPH_DA_CLEANUP__ === "function") {
     try {
       window.__NPH_DA_CLEANUP__();
@@ -1718,7 +1718,7 @@
         </div>
 
         <div class="nph-footer-note">
-          Doctor Assist Open Source (MIT • ริเริ่มโดย รพ.น้ำพอง) • v1.0.6 (ทำงานในเครื่อง 100%)
+          Doctor Assist Open Source (MIT • ริเริ่มโดย รพ.น้ำพอง) • v1.0.7 (ทำงานในเครื่อง 100%)
         </div>
       </div>
     `;
